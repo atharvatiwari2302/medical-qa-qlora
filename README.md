@@ -20,14 +20,28 @@ used 4-bit quantization; evaluation used float32. The best run was chosen by
 its score on this validation set.
 
 ## Reproduce the best run
+A GPU is required for training.
+
 ```bash
 pip install -r requirements.txt
-python src/train_mcq20k.py
-python src/evaluate.py --adapter outputs/mcq20k
-python src/report.py
+python train_mcq20k.py
+python evaluate.py --adapter outputs/mcq20k
+python report.py
 ```
 
-## Other scripts
-- `src/train_experiment3.py`: the 5,000-question run.
-- `src/train.py --samples 25000 --epochs 1`: the mixed run with
-  [ChatDoctor HealthCareMagic](https://huggingface.co/datasets/lavita/ChatDoctor-HealthCareMagic-100k).
+## Files
+- `train_mcq20k.py`: the best run (20,000 questions).
+- `train_experiment3.py`: the 5,000-question run.
+- `train.py`: mixed-data training. Run it with
+  `python train.py --samples 25000 --epochs 1`.
+- `evaluate.py`: compares base and fine-tuned accuracy.
+- `report.py`: builds an Excel comparison report.
+- `common.py`: shared model name and prompt format.
+
+## Datasets
+- [MedMCQA](https://huggingface.co/datasets/openlifescienceai/medmcqa)
+- [ChatDoctor HealthCareMagic](https://huggingface.co/datasets/lavita/ChatDoctor-HealthCareMagic-100k)
+  (mixed run only)
+
+## Note
+This is a learning project and is not suitable for medical advice.
